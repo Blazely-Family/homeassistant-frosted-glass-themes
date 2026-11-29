@@ -2,7 +2,7 @@
 
 > **Blazely-Family fork.** Upstream with our changes to *Frosted Glass Dark Lite* only:
 > a 25% card tint, rounded-square card icons, stronger corner highlights, Home Assistant's own control corner radii,
-> a darker sidebar, an edge ring on dialogs, a glow and icon colour on cards of active entities in Home Assistant's active amber (climate in its mode's colour, heating orange), amber toggle switches and brightness bars when on,
+> a darker sidebar, an edge ring on dialogs, active cards (sunflower amber #ffb300; climate in its mode's colour, heating orange) with a 20% tint, a solid edge and a solid icon chip, amber toggle switches on a dark track with a brightness line under them in the light's own colour, one dark-on-yellow icon colour (`--blazely-active-icon-color`, also read by the status strip and List Popup cards), medium-weight thermostat titles,
 > camera cards with their edge drawn above the video, the navbar as a glass card, the toggle feature's off state,
 > Skylight calendar card styling, clock / Music Assistant player card variables, and no blur on the List Popup.
 > Installed as a Marketplace custom repository. Other variants are upstream as-is.
