@@ -409,19 +409,12 @@ Frosted Glass Dark Lite:
       }
 
       /* === Blazely: controls under a card (mode buttons, +/-, toggles) at 36px, the
-         same height as the card icons and the controls beside them (HA: 42px).
-         climate-dial-card builds its rows from the same HA controls, so it gets the
-         same height and greys (it reads --feature-height for its row height). === */
-      hui-card-features,
-      :host(climate-dial-card) {
+         same height as the card icons and the controls beside them. The height and
+         the control grey are theme-wide settings (feature-height, disabled-color,
+         state-climate-off-color below); only this one line is needed here, because
+         HA sets its own 42px height inside its feature rows. === */
+      hui-card-features {
         --feature-height: 36px;
-        /* Mode buttons and +/- bars use --disabled-color as their background, which
-           upstream tints blue-grey; use the same neutral grey as an off switch.
-           Selected and "on" colours come from the entity's state, not this. */
-        --disabled-color: rgba(234, 235, 238, 0.8);
-        /* A climate's selected "Off" button in the same grey as an off switch's knob
-           (it was a bright near-white). Heat, cool etc. keep their own colours. */
-        --state-climate-off-color: rgba(234, 235, 238, 0.25);
       }
 
       /* === Blazely: one "off" look for card icons. Mushroom's named grey (#9e9e9e)
@@ -951,6 +944,8 @@ Frosted Glass Dark Lite:
   text-light-primary-color: 'rgb(234, 235, 238)'
   paper-item-icon-color: 'rgba(234, 235, 238, 0.95)'
   state-inactive-color: 'rgba(234, 235, 238, 0.8)'
+  # A climate that is off, everywhere (Off buttons, history): the same grey as an off switch's knob.
+  state-climate-off-color: 'rgba(234, 235, 238, 0.25)'
   state-icon-color: 'rgba(234, 235, 238, 0.95)'
   state-on-color: 'rgb(118, 214, 152)'
   state-off-color: 'rgb(234, 114, 135)'
@@ -990,7 +985,12 @@ Frosted Glass Dark Lite:
   accent-color: 'rgb(122, 162, 190)'
   divider-color: 'rgba(90, 111, 128, 0.28)'
   scrollbar-thumb-color: 'rgb(53, 70, 84)'
-  disabled-color: 'rgb(148, 165, 178)'
+  # Background of every standard control (shown faint) and the colour of disabled
+  # controls (shown solid): a neutral grey, as dim as the old blue-grey so disabled
+  # things still look disabled.
+  disabled-color: 'rgb(162, 163, 166)'
+  # Height of control rows on cards: the same as the card icons beside them (HA: 42px).
+  feature-height: '36px'
   info-color: 'rgb(122, 162, 190)'
   success-color: 'rgb(118, 214, 152)'
   warning-color: 'rgb(255, 219, 117)'
