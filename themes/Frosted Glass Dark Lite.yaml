@@ -409,8 +409,11 @@ Frosted Glass Dark Lite:
       }
 
       /* === Blazely: controls under a card (mode buttons, +/-, toggles) at 36px, the
-         same height as the card icons and the controls beside them (HA: 42px) === */
-      hui-card-features {
+         same height as the card icons and the controls beside them (HA: 42px).
+         climate-dial-card builds its rows from the same HA controls, so it gets the
+         same height and greys (it reads --feature-height for its row height). === */
+      hui-card-features,
+      :host(climate-dial-card) {
         --feature-height: 36px;
         /* Mode buttons and +/- bars use --disabled-color as their background, which
            upstream tints blue-grey; use the same neutral grey as an off switch.
